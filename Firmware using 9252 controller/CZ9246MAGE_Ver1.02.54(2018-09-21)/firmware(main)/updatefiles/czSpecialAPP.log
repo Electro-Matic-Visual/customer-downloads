@@ -1,0 +1,248 @@
+//****************************************************************************************************************
+//****                                      特殊工程宏定义
+//****                         遵循青松科技软件开发标准及JetFileIIv2.5.5标准
+//****                                       开发人:开发部
+//****                                  最后修改日期:2016-12-26
+//****************************************************************************************************************
+#ifndef CZSPECIALAPP_H_
+#define CZSPECIALAPP_H_
+
+//================================================================================================================
+//==== 函数返回宏定义
+//================================================================================================================
+#define APPPROCESS_NULL		-1
+#define APPPROCESS_OK		1
+#define APPPROCESS_ERR		2
+
+//================================================================================================================
+//==== 特殊应用宏定义
+//================================================================================================================
+//命名规范CZ_HDSP_'PROTOCAL'_'ORDER'
+#define CZ_HDSP_NONE				0
+#define CZ_HDSP_TE16_212			1							//TE16-212/TE16-224,链接的应用程序:czplatform
+#define CZ_HDSP_DE16_387			2 							//9246做电源状态采集板，链接的应用程序:czplatform/monitor
+#define CZ_HDSP_CANFORPOWER			3 							//9252 can做电源状态采集(类似DE16_387的功能)
+
+#define CZ_HDSP_AWVMS_TE17_190		101							//TE17_190 AWVMS特殊应用，黄闪灯特殊控制,链接的应用程序:miniloc
+#define CZ_HDSP_PARK_TE16_202		102							//TE16_202 PARK_PROTOCOL特殊应用，链接的应用程序:miniloc
+#define CZ_HDSP_AMTRAK_TE17_xxx		103							//AMTRAK_PROTOCOL特殊应用,美铁项目,链接的应用程序:miniloc/litecentre
+#define CZ_HDSP_WOYEN_TE16_247		104							//TE16_247 Sandvika Woyen特殊应用,读IO值确定播放列表,链接的应用程序:miniloc/litecentre
+#define CZ_HDSP_WOYEN_TE16_271		105							//TE16_271 Sandvika WoyenL特殊应用,读IO值确定播放列表,链接的应用程序:miniloc/litecentre
+#define CZ_HDSP_PARKIN_TE17_119		106							//TE17-119 PARKIN特殊应用，链接的应用程序:miniloc
+#define CZ_HDSP_IO8718_FORWW		107							//TE17-215,TE17-314特殊应用,使用cz8718控制黄闪灯，链接的应用程序:miniloc
+#define CZ_HDSP_MODBUS_TE17_358     108							//TE17-358特殊应用,芬兰Modbus协议，链接的应用程序:miniloc/monitor
+#define CZ_HDSP_BRICTRL_TE17_XXX    109							//9247特殊应用,光控控制5V输出(没合同号)，链接的应用程序:miniloc
+#define CZ_HDSP_NTCIP_TE17_291    	110							//TE17-291特殊应用,ntcip+modbus+传感器特殊应用，链接的应用程序:ntcip5800
+#define CZ_HDSP_LASSY_NTCIP    		111							//LASSY特殊合同,使用ntcip协议，特殊的黄闪灯控制等，链接的应用程序:ntcip5800
+#define	CZ_HDSP_MODBUS_TE17_367		112							//TE17-367挪威特殊合同,使用jetfile协议，客户提供的modbus协议，链接的应用程序:miniloc
+#define	CZ_HDSP_NTCIP_TE17_351		113							//TE17-351特殊应用,使用NTCIP协议，8718控制风扇/检测屏体电压等，链接的应用程序:ntcip
+#define	CZ_HDSP_JFII_TE17_314		114							//TE17-314特殊应用,使用cz8718控制黄闪灯，链接的应用程序:miniloc
+#define CZ_HDSP_MODBUS_TE18_005     115							//TE18_005特殊应用,瑞典Modbus协议，链接的应用程序:miniloc
+#define	CZ_HDSP_UTMC				116							//UTMC项目
+#define	CZ_HDSP_MODBUS_TE18_053		117							//TE18-053特殊应用,芬兰Modbus协议(TE17_358分出来的)，链接的应用程序:miniloc/monitor
+#define	CZ_HDSP_RSMP				118							//RSMP特殊应用,芬兰RSMP协议,链接的应用程序:miniloc
+#define CZ_HDSP_Radar_TE18_066		119							//大华雷达
+#define	CZ_HDSP_RSMP3_1_3			120							//RSMP项目
+#define	CZ_HDSP_JFII_TE18_172		121							//TE18-172特殊应用,IO口控制风扇，链接的应用程序:miniloc
+#define CZ_HDSP_MODBUS_INDIA        122                         //印度停车场屏
+#define CZ_HDSP_NTCIP_TE18_144      123                         //TE18_144沙特项目,从weather.com获取天气,短信动态密码,短信错误警告;
+#define CZ_HDSP_JFII_TE18_134       124                         //TE18_134检测屏有没有被碰撞过;
+#define CZ_HDSP_JFII_TE18_184       125                         //TE18_184从8718读取风速和更改显示内容(3帧切换);
+
+//================================================================================================================
+//==== 应用程序特殊应用宏定义
+//================================================================================================================
+
+#define	CZ_APPSP_SEL			CZ_HDSP_NONE
+
+
+#if (CZ_APPSP_SEL==CZ_HDSP_TE16_212)
+	#define CZ_HDSP_SEL						CZ_HDSP_TE16_212  		//平台czHDLayer层指针函数，对应一个源文件
+	#define CZ_MINILOC_SEL					CZ_HDSP_NONE			//MINILOC层指针函数，对应一个源文件
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_DE16_387)
+	#define CZ_HDSP_SEL						CZ_HDSP_DE16_387  		//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_NONE			//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_DE16_387		//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_AWVMS_TE17_190)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_AWVMS_TE17_190	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_PARK_TE16_202)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_PARK_TE16_202	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_AMTRAK_TE17_xxx)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_AMTRAK_TE17_xxx	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_AMTRAK_TE17_xxx	//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_WOYEN_TE16_247)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_WOYEN_TE16_247	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_WOYEN_TE16_247	//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_WOYEN_TE16_271)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_WOYEN_TE16_271	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_WOYEN_TE16_271	//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_IO8718_FORWW)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_IO8718_FORWW	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_MODBUS_TE17_358)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_MODBUS_TE17_358	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_MODBUS_TE17_358	//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_MODBUS_TE17_358	//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_MODBUS_TE17_358	//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_BRICTRL_TE17_XXX)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  				//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_BRICTRL_TE17_XXX	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE				//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE				//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE				//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_NTCIP_TE17_291)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_NONE			//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NTCIP_TE17_291	//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+	#define GZAProject						1
+#elif (CZ_APPSP_SEL==CZ_HDSP_LASSY_NTCIP)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_NONE			//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_LASSY_NTCIP		//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_LASSY_NTCIP		//WEBCGI
+	#define NEWBRISENOSER					1
+	#define	CZ_SURPPORT_SSL					1
+#elif (CZ_APPSP_SEL==CZ_HDSP_MODBUS_TE17_367)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  				//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_MODBUS_TE17_367		//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE				//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE				//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE				//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_NTCIP_TE17_351)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  				//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_NONE				//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE				//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NTCIP_TE17_351		//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE				//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_CANFORPOWER)
+	#define CZ_HDSP_SEL						CZ_HDSP_CANFORPOWER  		//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_NONE				//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_CANFORPOWER			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE				//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE				//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_JFII_TE17_314)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_JFII_TE17_314	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_MODBUS_TE18_005)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_MODBUS_TE18_005	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_MODBUS_TE18_005				//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_UTMC)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_NONE			//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_UTMC			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_RSMP3_1_3)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_RSMP3_1_3		//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_RSMP3_1_3		//WEBCGI
+	#define CZ_SURPPORT_SSL					1
+#elif (CZ_APPSP_SEL==CZ_HDSP_MODBUS_TE18_053)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_MODBUS_TE18_053	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_MODBUS_TE18_053	//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_MODBUS_TE18_053	//LITECENTRE/NTCIP  //分项1、2需要特殊的send_page，分项5、8、9不需要
+	#define CZ_CGI_SEL						CZ_HDSP_MODBUS_TE18_053	//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_RSMP)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_RSMP			//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_Radar_TE18_066)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_Radar_TE18_066			//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_JFII_TE18_172)
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_JFII_TE18_172	//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_MODBUS_INDIA)
+    #define CZ_HDSP_SEL                     CZ_HDSP_NONE            //平台
+    #define CZ_MINILOC_SEL                  CZ_HDSP_NONE            //MINILOC
+    #define CZ_MONITOR_SEL                  CZ_HDSP_NONE            //MONITOR
+    #define CZ_LITECEN_SEL                  CZ_HDSP_MODBUS_INDIA    //LITECENTRE/NTCIP
+    #define CZ_CGI_SEL                      CZ_HDSP_NONE            //WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_NTCIP_TE18_144)
+    #define CZ_HDSP_SEL                     CZ_HDSP_NONE            //平台
+    #define CZ_MINILOC_SEL                  CZ_HDSP_NTCIP_TE18_144  //MINILOC
+    #define CZ_MONITOR_SEL                  CZ_HDSP_NONE            //MONITOR
+    #define CZ_LITECEN_SEL                  CZ_HDSP_NTCIP_TE18_144  //LITECENTRE/NTCIP
+    #define CZ_CGI_SEL                      CZ_HDSP_NONE            //WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_JFII_TE18_134)
+    #define CZ_HDSP_SEL                     CZ_HDSP_NONE            //平台
+    #define CZ_MINILOC_SEL                  CZ_HDSP_JFII_TE18_134   //MINILOC
+    #define CZ_MONITOR_SEL                  CZ_HDSP_NONE            //MONITOR
+    #define CZ_LITECEN_SEL                  CZ_HDSP_NONE            //LITECENTRE/NTCIP
+    #define CZ_CGI_SEL                      CZ_HDSP_NONE            //WEBCGI
+#elif (CZ_APPSP_SEL==CZ_HDSP_JFII_TE18_184)
+    #define CZ_HDSP_SEL                     CZ_HDSP_NONE            //平台
+    #define CZ_MINILOC_SEL                  CZ_HDSP_JFII_TE18_184   //MINILOC
+    #define CZ_MONITOR_SEL                  CZ_HDSP_NONE            //MONITOR
+    #define CZ_LITECEN_SEL                  CZ_HDSP_NONE            //LITECENTRE/NTCIP
+    #define CZ_CGI_SEL                      CZ_HDSP_NONE            //WEBCGI
+
+#else
+	#define CZ_HDSP_SEL						CZ_HDSP_NONE  			//平台
+	#define CZ_MINILOC_SEL					CZ_HDSP_NONE			//MINILOC
+	#define CZ_MONITOR_SEL					CZ_HDSP_NONE			//MONITOR
+	#define CZ_LITECEN_SEL					CZ_HDSP_NONE			//LITECENTRE/NTCIP
+	#define CZ_CGI_SEL						CZ_HDSP_NONE			//WEBCGI
+#endif
+
+
+//================================================================================================================
+//==== 检查JetFileII数据返回（0x55a4/0x55a8）,在miniloc实现
+//================================================================================================================
+#define DATA_RETURN_CHECK			1
+
+//================================================================================================================
+//==== RS485的数据转发（0x55a4/0x55a8）,在miniloc实现
+//================================================================================================================
+#define DATA_TO_RS485_CONVERT		0
+
+#define SPECIALAPP_CIRCLEMOVE		0
+
+
+#endif /* CZSPECIALAPP_H_ */

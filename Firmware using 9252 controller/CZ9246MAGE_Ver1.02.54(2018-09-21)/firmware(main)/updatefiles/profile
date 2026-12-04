@@ -1,0 +1,109 @@
+# ~/.bashrc: executed by bash(1) for non-login interactive shells.
+
+export PATH=\
+/bin:\
+/sbin:\
+/usr/bin:\
+/usr/sbin:\
+/usr/local/bin
+
+export LD_LIBRARY_PATH=/usr/local/drivers:/usr/local/czlib:$LD_LIBRARY_PATH
+
+# If running interactively, then:
+if [ "$PS1" ]; then
+
+    if [ "$BASH" ]; then
+    export PS1="[\u@\h \W]\\$ "
+    alias ll='/bin/ls --color=tty -laFh'
+    alias ls='/bin/ls --color=tty -F'
+    export LS_COLORS='no=00:fi=00:di=01;34:ln=01;36:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arj=01;31:*.taz=01;31:*.lzh=01;31:*.zip=01;31:*.z=01;31:*.Z=01;31:*.gz=01;31:*.bz2=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.jpg=01;35:*.jpeg=01;35:*.png=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.mpg=01;35:*.mpeg=01;35:*.avi=01;35:*.fli=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:';
+    else
+      if [ "`id -u`" -eq 0 ]; then 
+    export PS1='# '
+      else
+    export PS1='$ '
+      fi
+    fi
+
+    export USER=`id -un`
+    export LOGNAME=$USER
+    export HOSTNAME=`/bin/hostname`
+    export HISTSIZE=1000
+    export HISTFILESIZE=1000
+    export PAGER='/bin/more '
+    export EDITOR='/bin/vi'
+    export INPUTRC=/etc/inputrc
+    export DMALLOC_OPTIONS=debug=0x34f47d83,inter=100,log=logfile
+
+fi;
+
+# Source configuration files from /etc/profile.d
+for i in /etc/profile.d/*.sh ; do
+    if [ -r "$i" ]; then
+        . $i
+    fi
+done
+
+echo -e -n '\033[9]' > /dev/tty0
+
+export PATH=$PATH:/usr/local/arm-gdb/bin 
+export PATH=$PATH:/usr/local/sqlite-arm-linux/bin
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/sqlite-arm-linux/lib:/usr/local/libxml2-arm/lib:/usr/local/libiconv-1.13.1-arm/lib:/usr/local/curl-arm/lib
+
+myFile="/tmp/startuped"
+
+if [ ! -f "$myFile" ]; then 
+	echo 0 > /sys/class/graphics/fb0/blank
+
+	if [ -f /usr/local/update/update.sh ]; then 
+	    chmod 755 /usr/local/update/update.sh
+	   /usr/local/update/update.sh
+	fi
+
+	# mkdir and start the web 
+	mkdir /var/log/boa
+	/usr/local/boa-0.94.13/boa -c /usr/local/boa-0.94.13
+
+	# mkdir and start cron
+	mkdir /var/spool/cron
+	mkdir /var/spool/cron/crontabs
+	/usr/sbin/crond
+	if [ -f /usr/local/tmp/autosch.sys ]; then 
+		crontab -r
+		crontab -u root /usr/local/tmp/autosch.sys
+	fi
+
+	if [ -e /dev/mmcblk1 ]; then 
+		echo "SD Card Insert!"
+
+		if [ ! -d /usr/local/playdata/f ]; then
+		        mkdir /usr/local/playdata/f
+		        chmod 777 /usr/local/playdata/f 
+		fi
+
+		if [ -e /dev/mmcblk1p1 ]; then 
+		        mount -t vfat /dev/mmcblk1p1   /usr/local/playdata/f
+		else
+		        mount -t vfat /dev/mmcblk1   /usr/local/playdata/f
+		fi
+	else
+		echo "None SD Card!" ;
+	   if [ -d /usr/local/playdata/f ]; then 
+		        rm -rf /usr/local/playdata/f
+		fi
+	fi
+
+	if [ -h /www/www/images/screenshot.jpeg ]; then 
+		echo 
+	else
+	    echo "create screenshot link..."
+		echo "123" >> /tmp/screenshot.jpeg
+		ln -s /tmp/screenshot.jpeg /www/www/images/screenshot.jpeg	
+	fi
+
+	ifconfig eth0 169.254.10.49 netmask 255.255.0.0
+	/usr/local/drivers/fpgaloader.sh
+	echo "CZ9246 Start up!" > /tmp/startuped
+fi
+
+

@@ -1,0 +1,13 @@
+Version: 1.02.60 BuildDate:2019-07-30(PF9246MAGE)
+czplatform         - [1.35]
+daemon             - [1.07]
+litecentre         - [1.23]
+miniloc            - [A900.28]
+monitor            - [1.20]
+ntcip5800          - [AD00.05]
+updatedb           - Ver2.4
+fpgaloader         - [1.04]
+exe                - ver1.03
+autodownload       - Ver2.1
+www                - Ver2.2
+sysdb.db           - DB Version 5.6  Building Date 2015-07-15 12:00
